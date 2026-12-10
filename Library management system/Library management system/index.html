@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f4">
+    <title>Library Desk</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Library Desk home">
+        <span class="brand-mark">L</span>
+        <span>Library<span class="brand-light">Desk</span></span>
+      </a>
+      <span class="connection"><span class="connection-dot"></span> Local library</span>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">YOUR COMMUNITY LIBRARY</p>
+          <h1>A little more room<br>for <em>good stories.</em></h1>
+          <p class="intro-copy">Keep your collection, members, and checkouts in one calm place.</p>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <span class="book-shape book-one"></span>
+          <span class="book-shape book-two"></span>
+          <span class="book-shape book-three"></span>
+          <span class="sun-shape"></span>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Library summary">
+        <article class="stat-card">
+          <span class="stat-label">BOOK TITLES</span>
+          <strong id="stat-books">—</strong>
+          <span class="stat-note">in your collection</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">AVAILABLE COPIES</span>
+          <strong id="stat-copies">—</strong>
+          <span class="stat-note">ready for a new reader</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">MEMBERS</span>
+          <strong id="stat-members">—</strong>
+          <span class="stat-note">part of your library</span>
+        </article>
+        <article class="stat-card stat-card-accent">
+          <span class="stat-label">ON LOAN</span>
+          <strong id="stat-loans">—</strong>
+          <span class="stat-note">books out right now</span>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="Library sections">
+        <button class="tab active" type="button" data-panel="books">Books</button>
+        <button class="tab" type="button" data-panel="members">Members</button>
+        <button class="tab" type="button" data-panel="loans">Loans</button>
+      </nav>
+
+      <section class="panel active" id="panel-books">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE COLLECTION</p>
+            <h2>Bookshelf</h2>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">Search books</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="book-search" type="search" placeholder="Search title, author, ISBN">
+          </label>
+        </div>
+        <div class="content-grid">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>BOOK</th><th>ISBN</th><th>COPIES</th><th></th></tr>
+                </thead>
+                <tbody id="books-table"></tbody>
+              </table>
+            </div>
+            <p class="empty-note hidden" id="books-empty">No books found. Add your first title.</p>
+          </div>
+          <form class="form-card" id="add-book-form">
+            <p class="eyebrow">GROW THE SHELF</p>
+            <h3>Add a book</h3>
+            <label>Title<input name="title" required maxlength="200" placeholder="e.g. The Midnight Library"></label>
+            <label>Author<input name="author" required maxlength="160" placeholder="e.g. Matt Haig"></label>
+            <label>ISBN<input name="isbn" required maxlength="32" placeholder="ISBN number"></label>
+            <label>Total copies<input name="total_copies" type="number" min="1" step="1" required value="1"></label>
+            <button class="button button-dark" type="submit">Add to bookshelf <span>↗</span></button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-members">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR READING COMMUNITY</p>
+            <h2>Members</h2>
+          </div>
+        </div>
+        <div class="content-grid">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>MEMBER</th><th>EMAIL</th><th>JOINED</th><th></th></tr></thead>
+                <tbody id="members-table"></tbody>
+              </table>
+            </div>
+            <p class="empty-note hidden" id="members-empty">No members yet. Invite your first reader.</p>
+            <div class="history-box">
+              <form id="history-form">
+                <label for="history-member-id">Borrowing history by member ID</label>
+                <div class="inline-form">
+                  <input id="history-member-id" name="member_id" type="number" min="1" step="1" required placeholder="Member ID">
+                  <button class="button button-outline" type="submit">View history</button>
+                </div>
+              </form>
+              <div class="history-results hidden" id="history-results"></div>
+            </div>
+          </div>
+          <form class="form-card" id="add-member-form">
+            <p class="eyebrow">MAKE IT OFFICIAL</p>
+            <h3>Register a member</h3>
+            <label>Full name<input name="name" required maxlength="160" placeholder="Reader's name"></label>
+            <label>Email address<input name="email" type="email" required maxlength="254" placeholder="reader@example.com"></label>
+            <button class="button button-dark" type="submit">Add member <span>↗</span></button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-loans">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OUT IN THE WORLD</p>
+            <h2>Borrowing desk</h2>
+          </div>
+        </div>
+        <div class="content-grid">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>BOOK</th><th>MEMBER</th><th>ISSUED</th><th>DUE BACK</th><th></th></tr></thead>
+                <tbody id="loans-table"></tbody>
+              </table>
+            </div>
+            <p class="empty-note hidden" id="loans-empty">Nothing is checked out right now.</p>
+          </div>
+          <form class="form-card" id="issue-form">
+            <p class="eyebrow">SHARE A STORY</p>
+            <h3>Check out a book</h3>
+            <label>Available book<select name="book_id" id="issue-book" required></select></label>
+            <label>Member<select name="member_id" id="issue-member" required></select></label>
+            <p class="form-hint">Books are due 14 days after checkout.</p>
+            <button class="button button-dark" type="submit">Check out <span>↗</span></button>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        <span>Library Desk</span>
+        <span>Made for stories that find their way home.</span>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
